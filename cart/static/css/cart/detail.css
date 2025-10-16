@@ -1,0 +1,130 @@
+/* ===== General styling ===== */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f8f8;
+    color: #333;
+}
+
+h1 {
+    margin-top: 20px;
+    font-size: 28px;
+    color: #222;
+}
+
+/* ===== Cart table styling ===== */
+.cart {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    margin: 20px 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Header row */
+.cart thead th {
+    background-color: #f2f2f2;
+    text-align: left;
+    padding: 12px 15px;
+    font-weight: 600;
+    border-bottom: 2px solid #ddd;
+}
+
+/* Body rows */
+.cart tbody td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+    vertical-align: middle;
+}
+
+/* Images */
+.cart tbody td img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+/* Quantity and numeric columns */
+.cart .num {
+    text-align: right;
+    font-weight: bold;
+}
+
+/* Remove button */
+.cart tbody td input[type="submit"] {
+    background-color: #ff4d4f;
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s ease;
+}
+
+.cart tbody td input[type="submit"]:hover {
+    background-color: #d9363e;
+}
+
+/* Total row styling */
+.cart tr.total td {
+    font-weight: bold;
+    font-size: 1.1em;
+    background-color: #fafafa;
+}
+
+/* Buttons below table */
+p.text-right {
+    text-align: right;
+    margin-top: 20px;
+}
+
+p.text-right .button {
+    display: inline-block;
+    padding: 10px 20px;
+    margin-left: 10px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background 0.3s ease;
+}
+
+p.text-right .button.light {
+    background-color: #f2f2f2;
+    color: #333;
+}
+
+p.text-right .button.light:hover {
+    background-color: #e0e0e0;
+}
+
+p.text-right .button {
+    background-color: #4CAF50;
+    color: #fff;
+}
+
+p.text-right .button:hover {
+    background-color: #45a049;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .cart thead {
+        display: none;
+    }
+    .cart tbody td {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px;
+    }
+    .cart tbody td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        display: block;
+        margin-bottom: 5px;
+    }
+    .cart tbody td img {
+        margin-bottom: 10px;
+    }
+}

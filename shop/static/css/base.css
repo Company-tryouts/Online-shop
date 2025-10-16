@@ -1,0 +1,86 @@
+/* base.css - Dark theme */
+
+body {
+    background-color: #121212;  /* dark background */
+    color: #e0e0e0;            /* light text for readability */
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+a {
+    color: #bb86fc;  /* purple accent for links */
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+#header {
+    background-color: #1f1f1f;
+    padding: 20px;
+    text-align: center;
+}
+
+.logo {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+#subheader {
+    background-color: #1a1a1a;
+    padding: 10px;
+    text-align: right;
+}
+
+.cart {
+    color: #ffb74d; /* subtle highlight for cart text */
+}
+
+#content {
+    padding: 20px;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    margin: 5px 0;
+}
+
+.product-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.item {
+    background-color: #1f1f1f;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    width: 200px;
+}
+
+.item img {
+    max-width: 100%;
+    border-radius: 5px;
+}
+
+.item a {
+    display: block;
+    margin-top: 10px;
+    color: #bb86fc;
+}
+
+.item a:hover {
+    color: #ffffff;
+}
+
+h1, h3 {
+    color: #ffffff;
+}
