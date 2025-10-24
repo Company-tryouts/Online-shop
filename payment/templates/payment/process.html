@@ -10,58 +10,89 @@
 
 <form id="payment" method="post">
     {% csrf_token %}
-
-    <label>Card Number</label>
+    <label for="card-number">Card Number</label>
     <div id="card-number" class="field"></div>
 
-    <label>CVV</label>
+    <label for="cvv">CVV</label>
     <div id="cvv" class="field"></div>
 
-    <label>Expiration Date</label>
+    <label for="expiration-date">Expiration Date</label>
     <div id="expiration-date" class="field"></div>
 
-    <input type="hidden" name="payment_method_nonce" id="nonce">
-    <input type="submit" value="Pay" disabled>
+    <input type="hidden" id="nonce" name="payment_method_nonce" value="">
+    <input type="submit" id="submit-button" value="Pay" disabled>
 </form>
 
-<!-- Braintree JS SDK -->
-<script src="https://js.braintreegateway.com/web/3.44.2/js/client.min.js"></script>
-<script src="https://js.braintreegateway.com/web/3.44.2/js/hostedfields.min.js"></script>
+<!-- ✅ Updated to latest Braintree SDK -->
+<script src="https://js.braintreegateway.com/web/3.95.0/js/client.min.js"></script>
+<script src="https://js.braintreegateway.com/web/3.95.0/js/hosted-fields.min.js"></script>
 
 <script>
-var form = document.getElementById('payment');
-var submit = form.querySelector('input[type="submit"]');
+document.addEventListener("DOMContentLoaded", function () {
+    var form = document.getElementById("payment");
+    var submit = document.getElementById("submit-button");
 
-braintree.client.create({
-    authorization: '{{ client_token }}'
-}, function(err, clientInstance) {
-    if (err) { console.error(err); return; }
-
-    braintree.hostedFields.create({
-        client: clientInstance,
-        styles: {
-            'input': { 'font-size': '14px', 'color': '#333' },
-            'input.invalid': { 'color': '#F44336' },
-            'input.valid': { 'color': '#4CAF50' }
-        },
-        fields: {
-            number: { selector: '#card-number' },
-            cvv: { selector: '#cvv' },
-            expirationDate: { selector: '#expiration-date' }
+    braintree.client.create({
+        authorization: "{{ client_token }}"
+    }, function (clientErr, clientInstance) {
+        if (clientErr) {
+            console.error("Client creation failed:", clientErr);
+            alert("Braintree client could not be initialized. Check console for details.");
+            return;
         }
-    }, function(err, hostedFieldsInstance) {
-        if (err) { console.error(err); return; }
 
-        submit.removeAttribute('disabled');
+        braintree.hostedFields.create({
+            client: clientInstance,
+            styles: {
+                'input': {
+                    'font-size': '16px',
+                    'color': '#333',
+                    'font-family': 'Segoe UI, Tahoma, sans-serif',
+                    'background-color': '#fff'
+                },
+                ':focus': {
+                    'color': '#000'
+                },
+                '.invalid': { 'color': '#E53E3E' },
+                '.valid': { 'color': '#38A169' }
+            },
+            fields: {
+                number: {
+                    selector: '#card-number',
+                    placeholder: '4111 1111 1111 1111'
+                },
+                cvv: {
+                    selector: '#cvv',
+                    placeholder: '123'
+                },
+                expirationDate: {
+                    selector: '#expiration-date',
+                    placeholder: 'MM / YY'
+                }
+            }
+        }, function (hostedFieldsErr, hostedFieldsInstance) {
+            if (hostedFieldsErr) {
+                console.error("Hosted fields init failed:", hostedFieldsErr);
+                return;
+            }
 
-        form.addEventListener('submit', function(event) {
-            event.preventDefault();
+            // Enable button only after fields are ready
+            submit.removeAttribute("disabled");
 
-            hostedFieldsInstance.tokenize(function(err, payload) {
-                if (err) { console.error(err); return; }
-                document.getElementById('nonce').value = payload.nonce;
-                form.submit();
-            });
+            form.addEventListener("submit", function (event) {
+                event.preventDefault();
+
+                hostedFieldsInstance.tokenize(function (tokenizeErr, payload) {
+                    if (tokenizeErr) {
+                        console.error("Tokenization failed:", tokenizeErr);
+                        alert("Please check your card details and try again.");
+                        return;
+                    }
+
+                    document.getElementById("nonce").value = payload.nonce;
+                    form.submit();
+                });
+            }, false);
         });
     });
 });

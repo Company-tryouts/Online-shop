@@ -1,0 +1,54 @@
+#payment {
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #fafafa;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#payment h1 {
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+#payment label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #555;
+}
+
+#payment .field {
+    height: 45px;
+    border: 1.5px solid #ccc;
+    border-radius: 8px;
+    padding: 10px;
+    background-color: #fff;
+    margin-bottom: 20px;
+}
+
+#payment input[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background-color: #4a90e2;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s;
+}
+
+#payment input[type="submit"]:hover {
+    background-color: #357ABD;
+}
+
+#payment input[type="submit"]:disabled {
+    background-color: #aaa;
+    cursor: not-allowed;
+}

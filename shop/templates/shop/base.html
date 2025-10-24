@@ -1,36 +1,57 @@
+{% load i18n %}
 {% load static %}
+
 <!DOCTYPE html>
-<html>
-  <head>
+<html lang="en">
+<head>
     <meta charset="utf-8" />
-    <title>{% block title %}My shop{% endblock %}</title>
+    <title>
+        {% block title %}{% trans "My shop" %}{% endblock %}
+    </title>
     <link href="{% static 'css/base.css' %}" rel="stylesheet">
-  </head>
-  <body>
+</head>
+<body>
     <div id="header">
-      <a href="/" class="logo">My shop</a>
+        <a href="/" class="logo">{% trans "My shop" %}</a>
+
+        {% get_current_language as LANGUAGE_CODE %}
+        {% get_available_languages as LANGUAGES %}
+        
+        <div class="languages">
+            <p>{% trans "Language" %}:</p>
+            <ul class="languages">
+                {% for lang_code, lang_name in LANGUAGES %}
+                    <li>
+                        <a href="/{{ lang_code }}/"{% if lang_code == LANGUAGE_CODE %} class="selected"{% endif %}>
+                            {{ lang_name }}
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
     </div>
 
-<div id="subheader">
-    <div class="cart">
-        {% with total_items=cart|length %}
-            {% if total_items > 0 %}
-                Your cart:
-                <a href="{% url 'cart:cart_detail' %}">
-                    {{ total_items }} item{{ total_items|pluralize }}, 
-                    ${{ cart.get_total_price }}
-                </a>
-            {% else %}
-                Your cart is empty.
-            {% endif %}
-        {% endwith %}
+    <div id="subheader">
+        <div class="cart">
+            {% with total_items=cart|length %}
+                {% if total_items > 0 %}
+                    {% trans "Your cart" %}:
+                    <a href="{% url 'cart:cart_detail' %}">
+                        {% blocktrans count total_items as count %}
+                            {{ count }} item, ${{ cart.get_total_price }}
+                        {% plural %}
+                            {{ count }} items, ${{ cart.get_total_price }}
+                        {% endblocktrans %}
+                    </a>
+                {% else %}
+                    {% trans "Your cart is empty." %}
+                {% endif %}
+            {% endwith %}
+        </div>
     </div>
-</div>
-
 
     <div id="content">
-      {% block content %}
-      {% endblock %}
+        {% block content %}{% endblock %}
     </div>
-  </body>
+</body>
 </html>

@@ -1,105 +1,119 @@
-/* Product detail page */
-.product-detail {
-    max-width: 900px;
-    margin: 40px auto;
-    padding: 20px;
-    border: 1px solid #eee;
-    border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    background-color: #fff;
-    font-family: Arial, sans-serif;
+/* shop/product/detail.css */
+
+/* General page background & font */
+body {
+    background-color: #121212;
+    color: #e0e0e0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
 }
 
+/* Product container */
+.product-detail {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: #1e1e1e;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+/* Product image */
 .product-detail img {
-    max-width: 100%;
-    height: auto;
+    width: 100%;
+    max-width: 400px;
     border-radius: 8px;
     display: block;
-    margin: 0 auto 20px;
+    margin-bottom: 1rem;
 }
 
+/* Product title */
 .product-detail h1 {
     font-size: 2rem;
-    margin-bottom: 10px;
-    text-align: center;
+    margin-bottom: 0.5rem;
+    color: #ffffff;
 }
 
-.product-detail h2 {
-    font-size: 1.2rem;
-    color: #555;
-    text-align: center;
-    margin-bottom: 20px;
-}
-
+/* Category link */
 .product-detail h2 a {
     text-decoration: none;
-    color: #007BFF;
+    color: #90caf9;
+    font-size: 1.1rem;
 }
-
 .product-detail h2 a:hover {
-    text-decoration: underline;
+    color: #64b5f6;
 }
 
+/* Price */
 .product-detail .price {
     font-size: 1.5rem;
-    color: #e74c3c;
-    font-weight: bold;
-    text-align: center;
-    margin-bottom: 20px;
+    color: #ff9800;
+    margin: 1rem 0;
 }
 
+/* Form */
 .product-detail form {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin-bottom: 20px;
+    margin-bottom: 1.5rem;
 }
-
-.product-detail form input[type="submit"] {
-    padding: 10px 20px;
-    background-color: #007BFF;
-    color: white;
+.product-detail input[type="submit"] {
+    background-color: #64b5f6;
+    color: #121212;
     border: none;
+    padding: 0.6rem 1.2rem;
     border-radius: 6px;
     cursor: pointer;
     font-weight: bold;
-    transition: background-color 0.2s ease;
+}
+.product-detail input[type="submit"]:hover {
+    background-color: #42a5f5;
 }
 
-.product-detail form input[type="submit"]:hover {
-    background-color: #0056b3;
-}
-
+/* Product description */
 .product-detail p {
     line-height: 1.6;
-    color: #333;
-    text-align: justify;
+    margin-bottom: 1.5rem;
 }
 
-/* Responsive */
-@media (max-width: 600px) {
+/* Recommendations section */
+.recommendations {
+    margin-top: 2rem;
+}
+.recommendations h3 {
+    margin-bottom: 1rem;
+    color: #ffffff;
+    border-bottom: 1px solid #333;
+    padding-bottom: 0.5rem;
+}
+
+/* Recommendation items */
+.recommendations .item {
+    display: inline-block;
+    width: 150px;
+    margin-right: 1rem;
+    text-align: center;
+}
+.recommendations .item img {
+    width: 100%;
+    border-radius: 6px;
+    margin-bottom: 0.5rem;
+}
+.recommendations .item p a {
+    text-decoration: none;
+    color: #90caf9;
+    font-size: 0.9rem;
+}
+.recommendations .item p a:hover {
+    color: #64b5f6;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
     .product-detail {
-        padding: 15px;
-        margin: 20px 10px;
+        padding: 1rem;
     }
-    
-    .product-detail h1 {
-        font-size: 1.5rem;
-    }
-    
-    .product-detail h2 {
-        font-size: 1rem;
-    }
-    
-    .product-detail .price {
-        font-size: 1.2rem;
-    }
-    
-    .product-detail form {
-        flex-direction: column;
-    }
-    
-    .product-detail form input[type="submit"] {
-        width: 100%;
+    .recommendations .item {
+        width: 45%;
+        margin-bottom: 1rem;
     }
 }
